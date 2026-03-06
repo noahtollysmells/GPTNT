@@ -47,7 +47,9 @@
                     const answer = result.choices[0].message.content;
                     document.getElementById('response').innerText = `Answer: ${answer}`;
                 } else {
-                    document.getElementById('response').innerText = `Error: ${result.error.message}`;
+                    // Handles API errors gracefully
+                    const errorMessage = result.error ? result.error.message : 'Unknown error occurred';
+                    document.getElementById('response').innerText = `Error: ${errorMessage}`;
                 }
             } catch (error) {
                 document.getElementById('response').innerText = `Error: ${error.message}`;
