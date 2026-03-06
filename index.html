@@ -4,6 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ask GPT</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        #response {
+            margin-top: 20px; 
+            border: 1px solid #ccc; 
+            padding: 10px; 
+            min-height: 50px;
+            background-color: #f9f9f9;
+        }
+    </style>
 </head>
 <body>
     <h1>Ask GPT-3</h1>
@@ -12,7 +25,7 @@
     <textarea id="user_input" rows="4" placeholder="Type your question here..." required style="width: 100%;"></textarea>
     <br><br>
     <button id="askButton">Ask GPT</button>
-    <div id="response" style="margin-top: 20px; border: 1px solid #ccc; padding: 10px; min-height: 50px;"></div>
+    <div id="response"></div>
 
     <script>
         document.getElementById('askButton').onclick = async function() {
@@ -23,6 +36,9 @@
                 document.getElementById('response').innerText = "Please provide both API key and question.";
                 return;
             }
+
+            // Clear previous response
+            document.getElementById('response').innerText = "Thinking...";
 
             const headers = {
                 'Authorization': `Bearer ${apiKey}`,
@@ -47,14 +63,13 @@
                     const answer = result.choices[0].message.content;
                     document.getElementById('response').innerText = `Answer: ${answer}`;
                 } else {
-                    // Handles API errors gracefully
                     const errorMessage = result.error ? result.error.message : 'Unknown error occurred';
                     document.getElementById('response').innerText = `Error: ${errorMessage}`;
                 }
             } catch (error) {
                 document.getElementById('response').innerText = `Error: ${error.message}`;
             }
-        }
+        };
     </script>
 </body>
 </html>
